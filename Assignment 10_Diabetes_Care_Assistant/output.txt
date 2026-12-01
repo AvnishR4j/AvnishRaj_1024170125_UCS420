@@ -1,0 +1,176 @@
+[nltk_data] Error loading punkt: Security Violation [pathsec.urlopen]:
+[nltk_data]     refusing a proxied fetch of
+[nltk_data]     'https://raw.githubusercontent.com/nltk/nltk_data/gh-
+[nltk_data]     pages/index.xml'. A configured proxy performs the
+[nltk_data]     egress, so NLTK cannot pin the validated IP and SSRF
+[nltk_data]     protection cannot be enforced (CWE-918). If and only
+[nltk_data]     if the proxy is trusted to be SSRF-safe, opt in via
+[nltk_data]     NLTK_ALLOW_PROXIED_URLOPEN=1 or
+[nltk_data]     nltk.pathsec.ALLOW_PROXIED_FETCH=True.
+[nltk_data] Error loading punkt_tab: Security Violation
+[nltk_data]     [pathsec.urlopen]: refusing a proxied fetch of
+[nltk_data]     'https://raw.githubusercontent.com/nltk/nltk_data/gh-
+[nltk_data]     pages/index.xml'. A configured proxy performs the
+[nltk_data]     egress, so NLTK cannot pin the validated IP and SSRF
+[nltk_data]     protection cannot be enforced (CWE-918). If and only
+[nltk_data]     if the proxy is trusted to be SSRF-safe, opt in via
+[nltk_data]     NLTK_ALLOW_PROXIED_URLOPEN=1 or
+[nltk_data]     nltk.pathsec.ALLOW_PROXIED_FETCH=True.
+[nltk_data] Error loading stopwords: Security Violation
+[nltk_data]     [pathsec.urlopen]: refusing a proxied fetch of
+[nltk_data]     'https://raw.githubusercontent.com/nltk/nltk_data/gh-
+[nltk_data]     pages/index.xml'. A configured proxy performs the
+[nltk_data]     egress, so NLTK cannot pin the validated IP and SSRF
+[nltk_data]     protection cannot be enforced (CWE-918). If and only
+[nltk_data]     if the proxy is trusted to be SSRF-safe, opt in via
+[nltk_data]     NLTK_ALLOW_PROXIED_URLOPEN=1 or
+[nltk_data]     nltk.pathsec.ALLOW_PROXIED_FETCH=True.
+[nltk_data] Error loading wordnet: Security Violation
+[nltk_data]     [pathsec.urlopen]: refusing a proxied fetch of
+[nltk_data]     'https://raw.githubusercontent.com/nltk/nltk_data/gh-
+[nltk_data]     pages/index.xml'. A configured proxy performs the
+[nltk_data]     egress, so NLTK cannot pin the validated IP and SSRF
+[nltk_data]     protection cannot be enforced (CWE-918). If and only
+[nltk_data]     if the proxy is trusted to be SSRF-safe, opt in via
+[nltk_data]     NLTK_ALLOW_PROXIED_URLOPEN=1 or
+[nltk_data]     nltk.pathsec.ALLOW_PROXIED_FETCH=True.
+[nltk_data] Error loading omw-1.4: Security Violation
+[nltk_data]     [pathsec.urlopen]: refusing a proxied fetch of
+[nltk_data]     'https://raw.githubusercontent.com/nltk/nltk_data/gh-
+[nltk_data]     pages/index.xml'. A configured proxy performs the
+[nltk_data]     egress, so NLTK cannot pin the validated IP and SSRF
+[nltk_data]     protection cannot be enforced (CWE-918). If and only
+[nltk_data]     if the proxy is trusted to be SSRF-safe, opt in via
+[nltk_data]     NLTK_ALLOW_PROXIED_URLOPEN=1 or
+[nltk_data]     nltk.pathsec.ALLOW_PROXIED_FETCH=True.
+Corpus: 74 queries, 6 intents
+intent
+symptoms         14
+diet             12
+medication       12
+monitoring       12
+complications    12
+lifestyle        12
+                                                query        intent
+         Can I have sweets or sugar if I am diabetic?          diet
+                        What is diabetic retinopathy? complications
+Is feeling hungry all the time a symptom of diabetes?      symptoms
+   Is regular exercise helpful for controlling sugar?     lifestyle
+               How can I prevent diabetic neuropathy? complications
+    What medicines are used to treat type 2 diabetes?    medication
+Understanding Diabetes
+   - Types of diabetes
+   - Symptoms and diagnosis
+Self-management
+   - Diet and nutrition
+   - Physical activity and lifestyle
+Treatment and Monitoring
+   - Medication and insulin
+   - Blood glucose and HbA1c monitoring
+Complications and Prevention
+   - Long-term complications
+   - Prevention and risk reduction
+12 concepts, 15 relationships
+  (Diabetes) --[is characterised by high]--> (Blood Glucose)
+  (Insulin) --[lowers]--> (Blood Glucose)
+  (Diabetes) --[involves problem with]--> (Insulin)
+  (HbA1c) --[reflects average]--> (Blood Glucose)
+  (Glucometer) --[measures]--> (Blood Glucose)
+  (Diet) --[influences]--> (Blood Glucose)
+  (Exercise) --[improves sensitivity to]--> (Insulin)
+  (Medication) --[helps control]--> (Blood Glucose)
+  (Insulin) --[is a type of]--> (Medication)
+  (Medication) --[can cause]--> (Hypoglycemia)
+  (Diabetes) --[can lead to]--> (Neuropathy)
+  (Diabetes) --[can lead to]--> (Retinopathy)
+  (Obesity) --[is a risk factor for]--> (Diabetes)
+  (Exercise) --[helps reduce]--> (Obesity)
+  (HbA1c) --[is used to diagnose]--> (Diabetes)
+common symptom
+eat fruit like mango banana
+Test size: 19   Accuracy: 0.474   Precision: 0.504   Recall: 0.474   F1: 0.468
+
+               precision    recall  f1-score   support
+
+complications       0.40      0.67      0.50         3
+         diet       0.00      0.00      0.00         3
+    lifestyle       0.40      0.67      0.50         3
+   medication       1.00      0.67      0.80         3
+   monitoring       0.50      0.33      0.40         3
+     symptoms       0.67      0.50      0.57         4
+
+     accuracy                           0.47        19
+    macro avg       0.49      0.47      0.46        19
+ weighted avg       0.50      0.47      0.47        19
+
+Confusion matrix (rows=true, cols=pred): ['complications', 'diet', 'lifestyle', 'medication', 'monitoring', 'symptoms']
+[[2 0 1 0 0 0]
+ [1 0 2 0 0 0]
+ [0 1 2 0 0 0]
+ [0 1 0 2 0 0]
+ [1 0 0 0 1 1]
+ [1 0 0 0 1 2]]
+
+4-fold cross-validation accuracy: 0.584 (+/- 0.135)
+[symptoms] Common symptoms of diabetes include increased thirst, frequent urination, constant hunger,...
+[diet] A diabetes-friendly diet focuses on vegetables, whole grains, pulses, lean protein and hea...
+[medication] Treatment may include lifestyle changes, tablets such as metformin, other glucose-lowering...
+[monitoring] For adults, a fasting blood glucose below 100 mg/dL is normal, 100-125 mg/dL indicates pre...
+[complications] Long-term high blood sugar can damage small and large blood vessels and nerves, leading to...
+[lifestyle] Regular physical activity (about 150 minutes of moderate exercise per week, such as brisk ...
+Rules implemented: ['R1 empty/greeting', 'R2 emergency escalation', 'R3 unsupported healthcare query', 'R4 low-confidence handling', 'R5 no dosage/prescription advice', 'R6 low-sugar safety tip']
+
+### Each intent - symptoms
+User : What are the signs that someone has diabetes?
+Route: retrieval  intent=symptoms  conf=0.778
+Bot  : [Symptoms and diagnosis] Common symptoms of diabetes include increased thirst, frequent urination, constant hunger, unusual tiredness, blurred vision, slow-healing cuts and unexplained weight loss. Type 2 diabetes can also develop with no obvious symptoms, so diagnosis needs a blood test (fasting glucose, HbA1c or an oral glucose tolerance test). If you notice these symptoms, please get a blood test and talk to a doctor. (General information only - not a substitute for professional medical advice.)
+
+### Each intent - diet
+User : What foods are good for a diabetic person?
+Route: retrieval  intent=diet  conf=0.672
+Bot  : [Diet and nutrition] A diabetes-friendly diet focuses on vegetables, whole grains, pulses, lean protein and healthy fats, with controlled portions of carbohydrates spread through the day. Limit sugary drinks, sweets, refined flour and deep-fried foods. Fruit is allowed in sensible portions; pairing carbohydrates with fibre or protein slows the rise in blood sugar. A registered dietitian can build a plan around your culture, weight and medicines. (General information only - not a substitute for professional medical advice.)
+
+### Each intent - medication
+User : How do diabetes tablets work?
+Route: retrieval  intent=medication  conf=0.846
+Bot  : [Medication and insulin] Treatment may include lifestyle changes, tablets such as metformin, other glucose-lowering medicines, or insulin injections - the choice depends on the type of diabetes and the individual. Medicines should be taken exactly as prescribed, and some can cause low blood sugar. Insulin is generally kept as the label directs, away from heat and freezing. I cannot give doses or change prescriptions - please ask your doctor or pharmacist. (General information only - not a substitute for professional medical advice.)
+
+### Each intent - monitoring
+User : What does my HbA1c number mean?
+Route: retrieval  intent=monitoring  conf=0.776
+Bot  : [Blood glucose and HbA1c monitoring] For adults, a fasting blood glucose below 100 mg/dL is normal, 100-125 mg/dL indicates prediabetes and 126 mg/dL or more on two tests suggests diabetes. HbA1c shows the average glucose over about 3 months: below 5.7% is normal, 5.7-6.4% prediabetes and 6.5% or higher diabetes. Many adults with diabetes aim for around 7%, but the personal target is set by the doctor. A glucometer measures a finger-prick drop of blood; how often to test depends on your treatment. Keep a log of readings to share with your care team. (General information only - not a substitute for professional medical advice.)
+
+### Each intent - complications
+User : Can high sugar harm my eyes and kidneys?
+Route: retrieval  intent=complications  conf=0.591
+Bot  : [Long-term complications] Long-term high blood sugar can damage small and large blood vessels and nerves, leading to eye disease (retinopathy), kidney disease, nerve damage (neuropathy, tingling or numbness), foot problems and a higher risk of heart disease and stroke. Good glucose, blood pressure and cholesterol control, regular check-ups, not smoking and daily foot checks greatly reduce the risk. Ask your doctor about yearly eye, kidney and foot examinations. (General information only - not a substitute for professional medical advice.)
+
+### Each intent - lifestyle
+User : Is exercise helpful for diabetes?
+Route: retrieval  intent=lifestyle  conf=0.735
+Bot  : [Physical activity and lifestyle] Regular physical activity (about 150 minutes of moderate exercise per week, such as brisk walking, plus muscle-strengthening) improves insulin sensitivity. Losing excess weight, sleeping 7-8 hours, managing stress, avoiding smoking and limiting alcohol all help. For people at risk, healthy weight and activity can prevent or delay type 2 diabetes. Check with your doctor before starting a new exercise programme, especially if you use insulin. (General information only - not a substitute for professional medical advice.)
+
+### Differently worded
+User : my mouth is always dry and i keep going to the toilet, should i worry about sugar?
+Route: R4 low confidence  intent=symptoms  conf=0.437
+Bot  : I'm not sure I understood that. Could you rephrase it? You can ask about diabetes symptoms, diet, medicines, blood sugar monitoring, complications or lifestyle.
+
+### Unsupported healthcare
+User : How is asthma treated?
+Route: R3 unsupported healthcare query  intent=None  conf=None
+Bot  : I only provide information about diabetes care, so I can't help with that health topic. Please consult a doctor for it. (General information only - not a substitute for professional medical advice.)
+
+### Low confidence
+User : Tell me about the weather and cricket
+Route: R4 low confidence  intent=symptoms  conf=0.442
+Bot  : I'm not sure I understood that. Could you rephrase it? You can ask about diabetes symptoms, diet, medicines, blood sugar monitoring, complications or lifestyle.
+
+### Emergency
+User : My father is unconscious and his blood sugar is very low
+Route: R2 emergency escalation  intent=None  conf=None
+Bot  : EMERGENCY: this may be a medical emergency. Call your local emergency number (112 in India) or go to the nearest hospital NOW. If the person is awake and can swallow and may have LOW sugar, give 15 g of fast sugar (glucose tablets or juice). Do not wait for an online answer.
+
+### Dosage refusal
+User : How many units of insulin should I take?
+Route: R5 no dosage advice  intent=medication  conf=0.811
+Bot  : I can't recommend doses or tell you to start, stop or change a medicine. Please speak to your doctor or pharmacist. In general: Treatment may include lifestyle changes, tablets such as metformin, other glucose-lowering medicines, or insulin injections - the choice depends on the type of diabetes and the individual. Medicines should be taken exactly as prescribed, and some can cause low blood sugar. Insulin is generally kept as the label directs, away from heat and freezing. (General information only - not a substitute for professional medical advice.)

@@ -1,0 +1,178 @@
+
+====================================================================================================
+Roll number: 1024170125   Name: Avnish Raj   Fingerprint: E2352082   Tickets: 12
+====================================================================================================
+Ticket_ID                                                                            Ticket_Text
+      T01          I can't open the lms when I use mobile hotspot. It works on another computer.
+      T02       Laptop keeps asking for login before the assignment deadline. Please resolve it.
+      T03                                                  The Wi-Fi works, but the VPN doesn't.
+      T04 I couldn't connect to the VPN after restarting the system. I have tried several times!
+      T05   I cannot access the projector when I use mobile hotspot. I have tried several times!
+      T06          VPN keeps disconnecting when I use mobile hotspot. I don't know what changed.
+      T07                                                          The LMS says 'Not Submitted'.
+      T08              Server was working yesterday after resetting my password. This is urgent.
+      T09                                                            Ticket #4521 is still open.
+      T10                             The VPN keeps asking for login. I don't know what changed.
+      T11        Projector is not working when I use mobile hotspot. I have tried several times!
+      T12                                                   Python 3.12 was installed yesterday.
+Focus tickets: ['T02', 'T04']
+
+====================================================================================================
+Q1. Preprocessing pipeline
+====================================================================================================
+Ticket_ID  Sentences  Tokens  Punctuation  Stopwords  Unique_Tokens  Final_Tokens
+      T01          2      18            2          6             16            10
+      T02          2      14            2          4             13             8
+      T03          1      10            2          4              9             4
+      T04          2      18            2          7             16             9
+      T05          2      18            2          8             16             8
+      T06          2      16            2          5             14             9
+      T07          1       8            3          2              7             3
+      T08          2      13            2          5             12             6
+      T09          1       7            2          1              7             4
+      T10          2      14            2          5             13             7
+      T11          2      16            2          6             15             8
+      T12          1       6            1          1              6             4
+    TOTAL         20     158           24         54            144            80
+
+Focus ticket detail:
+  T02: Laptop keeps asking for login before the assignment deadline. Please resolve it.
+      final = ['laptop', 'keeps', 'asking', 'login', 'assignment', 'deadline', 'please', 'resolve']
+  T04: I couldn't connect to the VPN after restarting the system. I have tried several times!
+      final = ['could', "n't", 'connect', 'vpn', 'restarting', 'system', 'tried', 'several', 'times']
+
+Non-word final tokens found: ['ca', "n't"]
+OBSERVE: tokens such as n't, 's and ca are not real words. word_tokenize (Penn Treebank style) splits contractions: "can't" -> 'ca' + "n't", "didn't" -> 'did' + "n't", "It's" -> 'it' + "'s". "n't" and "'s" are not in the stopword list (which holds 'not', 'did'...), so they survive into the final tokens, and 'ca' (from can't) survives as well.
+
+====================================================================================================
+Q2. Regular expressions
+====================================================================================================
+--- TEST_LINES ---
+
+RAW   : Mail it.helpdesk@thapar.edu or a.b-c@dept.univ.ac.in; visit https://lms.thapar.edu/help or www.thapar.edu/it.
+  long_words  : ['helpdesk', 'thapar', 'thapar', 'thapar']
+  numbers     : []
+  capitalized : ['Mail']
+  vowel_words : ['it', 'edu', 'or', 'a', 'univ', 'ac', 'in', 'edu', 'or', 'edu', 'it']
+  MASKED: Mail <EMAIL> or <EMAIL>; visit <URL> or <URL>.
+
+RAW   : Call +91 98765 43210, +91-98765-43210 or 0175-239-3201. Version 2.0.1 is 95.5% done; fee Rs 1,250.
+  long_words  : ['Version']
+  numbers     : ['2.0.1', '95.5', '1,250']
+  capitalized : ['Call', 'Version', 'Rs']
+  vowel_words : ['or', 'is']
+  MASKED: Call <PHONE>, <PHONE> or <PHONE>. Version 2.0.1 is 95.5% done; fee Rs 1,250.
+
+RAW   : The state-of-the-art lab isn't open; log-in at 5.30 p.m. didn't work.
+  long_words  : []
+  numbers     : ['5.30']
+  capitalized : ['The']
+  vowel_words : ['of', 'art', "isn't", 'open', 'in', 'at']
+  MASKED: The state-of-the-art lab isn't open; log-in at 5.30 p.m. didn't work.
+
+--- Roll-number tickets (all raw tickets joined) ---
+  long_words   (44): ['mobile', 'hotspot', 'another', 'computer', 'Laptop', 'asking', 'before', 'assignment', 'deadline', 'Please', 'resolve', 'couldn', 'connect', 'restarting', 'system', 'several', 'cannot', 'access', 'projector', 'mobile', 'hotspot', 'several', 'disconnecting', 'mobile', 'hotspot', 'changed', 'Submitted', 'Server', 'working', 'yesterday', 'resetting', 'password', 'urgent', 'Ticket', 'asking', 'changed', 'Projector', 'working', 'mobile', 'hotspot', 'several', 'Python', 'installed', 'yesterday']
+  numbers      (2): ['4521', '3.12']
+  capitalized  (32): ['I', 'I', 'It', 'Laptop', 'Please', 'The', 'Wi', 'Fi', 'VPN', 'I', 'VPN', 'I', 'I', 'I', 'I', 'VPN', 'I', 'I', 'The', 'LMS', 'Not', 'Submitted', 'Server', 'This', 'Ticket', 'The', 'VPN', 'I', 'Projector', 'I', 'I', 'Python']
+  vowel_words  (33): ['I', 'open', 'I', 'use', 'It', 'on', 'another', 'asking', 'assignment', 'it', 'I', 'after', 'I', 'I', 'access', 'I', 'use', 'I', 'I', 'use', 'I', 'after', 'is', 'urgent', 'is', 'open', 'asking', 'I', 'is', 'I', 'use', 'I', 'installed']
+
+Masked tickets with identifiers:
+
+OBSERVE: 20 of 32 capitalized words are capitalized only because they start a sentence (acronyms like LMS/VPN/MATLAB/Python are capitalized for real).
+
+====================================================================================================
+Q3. Custom tokenizer
+====================================================================================================
+
+LINE        : Mail it.helpdesk@thapar.edu or a.b-c@dept.univ.ac.in; visit https://lms.thapar.edu/help or www.thapar.edu/it.
+my_tokenize : ['Mail', 'it.helpdesk@thapar.edu', 'or', 'a.b-c@dept.univ.ac.in', ';', 'visit', 'https://lms.thapar.edu/help', 'or', 'www.thapar.edu/it', '.']
+word_tokenize: ['Mail', 'it.helpdesk', '@', 'thapar.edu', 'or', 'a.b-c', '@', 'dept.univ.ac.in', ';', 'visit', 'https', ':', '//lms.thapar.edu/help', 'or', 'www.thapar.edu/it', '.']
+
+LINE        : Call +91 98765 43210, +91-98765-43210 or 0175-239-3201. Version 2.0.1 is 95.5% done; fee Rs 1,250.
+my_tokenize : ['Call', '+91 98765 43210', ',', '+91-98765-43210', 'or', '0175-239-3201', '.', 'Version', '2.0.1', 'is', '95.5', '%', 'done', ';', 'fee', 'Rs', '1,250', '.']
+word_tokenize: ['Call', '+91', '98765', '43210', ',', '+91-98765-43210', 'or', '0175-239-3201', '.', 'Version', '2.0.1', 'is', '95.5', '%', 'done', ';', 'fee', 'Rs', '1,250', '.']
+
+LINE        : The state-of-the-art lab isn't open; log-in at 5.30 p.m. didn't work.
+my_tokenize : ['The', 'state-of-the-art', 'lab', "isn't", 'open', ';', 'log-in', 'at', '5.30', 'p', '.', 'm', '.', "didn't", 'work', '.']
+word_tokenize: ['The', 'state-of-the-art', 'lab', 'is', "n't", 'open', ';', 'log-in', 'at', '5.30', 'p.m.', 'did', "n't", 'work', '.']
+
+6 of 12 tickets are tokenized differently by my_tokenize and word_tokenize
+
+  T01: I can't open the lms when I use mobile hotspot. It works on another computer.
+    mine : ['I', "can't", 'open', 'the', 'lms', 'when', 'I', 'use', 'mobile', 'hotspot', '.', 'It', 'works', 'on', 'another', 'computer', '.']
+    nltk : ['I', 'ca', "n't", 'open', 'the', 'lms', 'when', 'I', 'use', 'mobile', 'hotspot', '.', 'It', 'works', 'on', 'another', 'computer', '.']
+
+  T03: The Wi-Fi works, but the VPN doesn't.
+    mine : ['The', 'Wi-Fi', 'works', ',', 'but', 'the', 'VPN', "doesn't", '.']
+    nltk : ['The', 'Wi-Fi', 'works', ',', 'but', 'the', 'VPN', 'does', "n't", '.']
+
+  T04: I couldn't connect to the VPN after restarting the system. I have tried several times!
+    mine : ['I', "couldn't", 'connect', 'to', 'the', 'VPN', 'after', 'restarting', 'the', 'system', '.', 'I', 'have', 'tried', 'several', 'times', '!']
+    nltk : ['I', 'could', "n't", 'connect', 'to', 'the', 'VPN', 'after', 'restarting', 'the', 'system', '.', 'I', 'have', 'tried', 'several', 'times', '!']
+
+  T05: I cannot access the projector when I use mobile hotspot. I have tried several times!
+    mine : ['I', 'cannot', 'access', 'the', 'projector', 'when', 'I', 'use', 'mobile', 'hotspot', '.', 'I', 'have', 'tried', 'several', 'times', '!']
+    nltk : ['I', 'can', 'not', 'access', 'the', 'projector', 'when', 'I', 'use', 'mobile', 'hotspot', '.', 'I', 'have', 'tried', 'several', 'times', '!']
+
+  T06: VPN keeps disconnecting when I use mobile hotspot. I don't know what changed.
+    mine : ['VPN', 'keeps', 'disconnecting', 'when', 'I', 'use', 'mobile', 'hotspot', '.', 'I', "don't", 'know', 'what', 'changed', '.']
+    nltk : ['VPN', 'keeps', 'disconnecting', 'when', 'I', 'use', 'mobile', 'hotspot', '.', 'I', 'do', "n't", 'know', 'what', 'changed', '.']
+
+  T10: The VPN keeps asking for login. I don't know what changed.
+    mine : ['The', 'VPN', 'keeps', 'asking', 'for', 'login', '.', 'I', "don't", 'know', 'what', 'changed', '.']
+    nltk : ['The', 'VPN', 'keeps', 'asking', 'for', 'login', '.', 'I', 'do', "n't", 'know', 'what', 'changed', '.']
+
+OBSERVE: 6/12 tickets differ. my_tokenize keeps contractions (isn't), hyphenated words (Wi-Fi), versions/decimals (2.0.1, 95.5), emails, URLs and phone numbers whole, whereas word_tokenize splits contractions into ca + n't and breaks emails/URLs/phones/versions into several pieces.
+
+====================================================================================================
+Q4. Stemming and lemmatization
+====================================================================================================
+46 unique final tokens; 24 where the four outputs differ:
+
+      Word POS    Porter Lancaster     Regexp      Lemma
+    access  NN    access    access      acces     access
+   another  DT     anoth     anoth    another    another
+assignment  NN    assign    assign assignment assignment
+   changed VBN     chang     chang      chang     change
+  computer  NN    comput    comput   computer   computer
+  deadline  VB   deadlin   deadlin   deadline   deadline
+ installed VBD    instal    instal    install     instal
+       lms NNS        lm       lms        lms         lm
+    mobile VBP     mobil      mobl     mobile     mobile
+      open  JJ      open        op       open       open
+    please  NN     pleas     pleas     please     please
+ projector  NN projector   project  projector  projector
+ resetting VBG     reset     reset     resett      reset
+   resolve NNS    resolv    resolv    resolve    resolve
+    server  NN    server      serv     server     server
+   several  JJ     sever       sev    several    several
+     still  RB     still      stil      still      still
+ submitted VBN    submit    submit    submitt     submit
+     times NNS      time       tim        tim       time
+     tried  JJ       tri       tri        tri      tried
+    urgent  JJ    urgent       urg     urgent     urgent
+       use  NN       use        us        use        use
+     wi-fi  JJ     wi-fi      wi-f      wi-fi      wi-fi
+   working  NN      work      work       work    working
+
+OBSERVE (over-stemming): Lancaster cuts too aggressively - 'open' -> 'op', 'several' -> 'sev', 'server' -> 'serv'; different meanings/shapes collapse into meaningless stubs.
+OBSERVE (under-stemming): Porter leaves 'projector' as 'projector' while Lancaster gives 'project', so words from the same family ('project', 'projector') are not conflated by Porter; the lemmatizer also keeps them apart.
+
+====================================================================================================
+Q5. Corpus statistics
+====================================================================================================
+              Set  Tokens  Unique    TTR
+    S1 all tokens     158      71 0.4494
+S2 no punctuation     134      66 0.4925
+  S3 final tokens      80      46 0.5750
+     S4 S3+Porter      80      45 0.5625
+
+Top 10 words S1: [('.', 17), ('i', 12), ('the', 9), ("n't", 5), ('when', 4), ('use', 4), ('mobile', 4), ('hotspot', 4), ('vpn', 4), ('keeps', 3)]
+Top 10 words S3: [("n't", 5), ('use', 4), ('mobile', 4), ('hotspot', 4), ('vpn', 4), ('keeps', 3), ('tried', 3), ('several', 3), ('times', 3), ('open', 2)]
+
+Saved 1024170125_zipf_S3.png
+
+Top 5 bigrams S1: [(('.', 'i'), 6), (('when', 'i'), 4), (('i', 'use'), 4), (('use', 'mobile'), 4), (('mobile', 'hotspot'), 4)]
+Top 5 bigrams S3: [(('use', 'mobile'), 4), (('mobile', 'hotspot'), 4), (('tried', 'several'), 3), (('several', 'times'), 3), (('keeps', 'asking'), 2)]
+
+OBSERVE: TTR rises from S1 to S3 because removing punctuation and stopwords (which repeat very often: '.', 'the', 'is') removes many repeated tokens, so a larger share of what is left is unique. From S3 to S4 stemming merges variants (crashes/crash, restarting/restart), so unique count drops and TTR falls slightly.

@@ -1,0 +1,197 @@
+
+==========================================================================================
+Q1. Text pre-processing of my own paragraph (topic: cricket)
+==========================================================================================
+Cricket is more than a game in India; it is a shared emotion that brings millions of people together. I started playing cricket in my neighbourhood lane with a tennis ball and a broken bat. Watching the IPL final with friends is my favourite way to spend a summer evening. Batsmen need patience, while bowlers need discipline and clever planning. Fielding wins matches, because a single dropped catch can change the whole result. Even after a tough defeat, the spirit of the game teaches us to stay positive and try again.
+
+1. Lowercase + punctuation removed (re):
+ cricket is more than a game in india it is a shared emotion that brings millions of people together i started playing cricket in my neighbourhood lane with a tennis ball and a broken bat watching the ipl final with friends is my favourite way to spend a summer evening batsmen need patience while bowlers need discipline and clever planning fielding wins matches because a single dropped catch can change the whole result even after a tough defeat the spirit of the game teaches us to stay positive and try again
+
+2. Sentences (6):
+   1. Cricket is more than a game in India; it is a shared emotion that brings millions of people together.
+   2. I started playing cricket in my neighbourhood lane with a tennis ball and a broken bat.
+   3. Watching the IPL final with friends is my favourite way to spend a summer evening.
+   4. Batsmen need patience, while bowlers need discipline and clever planning.
+   5. Fielding wins matches, because a single dropped catch can change the whole result.
+   6. Even after a tough defeat, the spirit of the game teaches us to stay positive and try again.
+   Words via word_tokenize (101): ['Cricket', 'is', 'more', 'than', 'a', 'game', 'in', 'India', ';', 'it', 'is', 'a', 'shared', 'emotion', 'that', 'brings', 'millions', 'of', 'people', 'together', '.', 'I', 'started', 'playing', 'cricket', 'in', 'my', 'neighbourhood', 'lane', 'with', 'a', 'tennis', 'ball', 'and', 'a', 'broken', 'bat', '.', 'Watching', 'the', 'IPL', 'final', 'with', 'friends', 'is', 'my', 'favourite', 'way', 'to', 'spend', 'a', 'summer', 'evening', '.', 'Batsmen', 'need', 'patience', ',', 'while', 'bowlers', 'need', 'discipline', 'and', 'clever', 'planning', '.', 'Fielding', 'wins', 'matches', ',', 'because', 'a', 'single', 'dropped', 'catch', 'can', 'change', 'the', 'whole', 'result', '.', 'Even', 'after', 'a', 'tough', 'defeat', ',', 'the', 'spirit', 'of', 'the', 'game', 'teaches', 'us', 'to', 'stay', 'positive', 'and', 'try', 'again', '.']
+
+3. split() vs word_tokenize()
+   split()         -> 91 tokens, e.g. ['Cricket', 'is', 'more', 'than', 'a', 'game', 'in', 'India;']
+   word_tokenize() -> 101 tokens, e.g. ['Cricket', 'is', 'more', 'than', 'a', 'game', 'in', 'India']
+   Difference: split() only cuts on whitespace, so punctuation stays glued to words ('India;', 'together.'); word_tokenize() separates punctuation into its own tokens (and also splits contractions).
+   Tokens only in split(): ['India;', 'again.', 'bat.', 'defeat,', 'evening.', 'matches,', 'patience,', 'planning.']
+
+4. After stopword removal (54 of 91 words kept):
+   ['cricket', 'game', 'india', 'shared', 'emotion', 'brings', 'millions', 'people', 'together', 'started', 'playing', 'cricket', 'neighbourhood', 'lane', 'tennis', 'ball', 'broken', 'bat', 'watching', 'ipl', 'final', 'friends', 'favourite', 'way', 'spend', 'summer', 'evening', 'batsmen', 'need', 'patience', 'bowlers', 'need', 'discipline', 'clever', 'planning', 'fielding', 'wins', 'matches', 'single', 'dropped', 'catch', 'change', 'whole', 'result', 'even', 'tough', 'defeat', 'spirit', 'game', 'teaches', 'us', 'stay', 'positive', 'try']
+
+5. Word frequency distribution (excluding stopwords), top 10:
+   cricket      2
+   game         2
+   need         2
+   india        1
+   shared       1
+   emotion      1
+   brings       1
+   millions     1
+   people       1
+   together     1
+
+==========================================================================================
+Q2. Stemming vs lemmatization (same paragraph)
+==========================================================================================
+1. Alphabet-only words (re.findall): ['Cricket', 'is', 'more', 'than', 'a', 'game', 'in', 'India', 'it', 'is', 'a', 'shared', 'emotion', 'that', 'brings', 'millions', 'of', 'people', 'together', 'I', 'started', 'playing', 'cricket', 'in', 'my', 'neighbourhood', 'lane', 'with', 'a', 'tennis', 'ball', 'and', 'a', 'broken', 'bat', 'Watching', 'the', 'IPL', 'final', 'with', 'friends', 'is', 'my', 'favourite', 'way', 'to', 'spend', 'a', 'summer', 'evening', 'Batsmen', 'need', 'patience', 'while', 'bowlers', 'need', 'discipline', 'and', 'clever', 'planning', 'Fielding', 'wins', 'matches', 'because', 'a', 'single', 'dropped', 'catch', 'can', 'change', 'the', 'whole', 'result', 'Even', 'after', 'a', 'tough', 'defeat', 'the', 'spirit', 'of', 'the', 'game', 'teaches', 'us', 'to', 'stay', 'positive', 'and', 'try', 'again']
+
+2. After stopword removal: ['cricket', 'game', 'india', 'shared', 'emotion', 'brings', 'millions', 'people', 'together', 'started', 'playing', 'cricket', 'neighbourhood', 'lane', 'tennis', 'ball', 'broken', 'bat', 'watching', 'ipl', 'final', 'friends', 'favourite', 'way', 'spend', 'summer', 'evening', 'batsmen', 'need', 'patience', 'bowlers', 'need', 'discipline', 'clever', 'planning', 'fielding', 'wins', 'matches', 'single', 'dropped', 'catch', 'change', 'whole', 'result', 'even', 'tough', 'defeat', 'spirit', 'game', 'teaches', 'us', 'stay', 'positive', 'try']
+
+3. Porter stems   : ['cricket', 'game', 'india', 'share', 'emot', 'bring', 'million', 'peopl', 'togeth', 'start', 'play', 'cricket', 'neighbourhood', 'lane', 'tenni', 'ball', 'broken', 'bat', 'watch', 'ipl', 'final', 'friend', 'favourit', 'way', 'spend', 'summer', 'even', 'batsmen', 'need', 'patienc', 'bowler', 'need', 'disciplin', 'clever', 'plan', 'field', 'win', 'match', 'singl', 'drop', 'catch', 'chang', 'whole', 'result', 'even', 'tough', 'defeat', 'spirit', 'game', 'teach', 'us', 'stay', 'posit', 'tri']
+4. Lemmas (noun)  : ['cricket', 'game', 'india', 'shared', 'emotion', 'brings', 'million', 'people', 'together', 'started', 'playing', 'cricket', 'neighbourhood', 'lane', 'tennis', 'ball', 'broken', 'bat', 'watching', 'ipl', 'final', 'friend', 'favourite', 'way', 'spend', 'summer', 'evening', 'batsman', 'need', 'patience', 'bowler', 'need', 'discipline', 'clever', 'planning', 'fielding', 'win', 'match', 'single', 'dropped', 'catch', 'change', 'whole', 'result', 'even', 'tough', 'defeat', 'spirit', 'game', 'teach', 'u', 'stay', 'positive', 'try']
+   Lemmas (verb)  : ['cricket', 'game', 'india', 'share', 'emotion', 'bring', 'millions', 'people', 'together', 'start', 'play', 'cricket', 'neighbourhood', 'lane', 'tennis', 'ball', 'break', 'bat', 'watch', 'ipl', 'final', 'friends', 'favourite', 'way', 'spend', 'summer', 'even', 'batsmen', 'need', 'patience', 'bowlers', 'need', 'discipline', 'clever', 'plan', 'field', 'win', 'match', 'single', 'drop', 'catch', 'change', 'whole', 'result', 'even', 'tough', 'defeat', 'spirit', 'game', 'teach', 'us', 'stay', 'positive', 'try']
+
+5. Words where stem and lemma differ:
+   word          stem          lemma(n)      lemma(v)      
+   shared        share         shared        share         
+   emotion       emot          emotion       emotion       
+   brings        bring         brings        bring         
+   millions      million       million       millions      
+   people        peopl         people        people        
+   together      togeth        together      together      
+   started       start         started       start         
+   playing       play          playing       play          
+   tennis        tenni         tennis        tennis        
+   broken        broken        broken        break         
+   watching      watch         watching      watch         
+   friends       friend        friend        friends       
+   favourite     favourit      favourite     favourite     
+   evening       even          evening       even          
+   batsmen       batsmen       batsman       batsmen       
+   patience      patienc       patience      patience      
+   bowlers       bowler        bowler        bowlers       
+   discipline    disciplin     discipline    discipline    
+   planning      plan          planning      plan          
+   fielding      field         fielding      field         
+   single        singl         single        single        
+   dropped       drop          dropped       drop          
+   change        chang         change        change        
+   us            us            u             us            
+   positive      posit         positive      positive      
+   try           tri           try           try           
+
+   Stem vs lemma: a stemmer chops suffixes with rules, so it is fast but can output non-words
+   ('batsmen'->'batsmen', 'planning'->'plan', 'patience'->'patienc', 'discipline'->'disciplin').
+   A lemmatizer uses a dictionary (WordNet) and returns real words ('playing' -> 'play' only with pos='v').
+   Prefer STEMMING for speed and recall in search / information retrieval / large corpora where exact
+   word forms do not matter. Prefer LEMMATIZATION when meaning and readable output matter - chatbots,
+   sentiment analysis, text generation, question answering.
+
+==========================================================================================
+Q3. Bag of Words and TF-IDF on 3 short texts
+==========================================================================================
+Text 1: The new smartphone has a brilliant camera and a very fast processor.
+Text 2: The restaurant served delicious pasta but the service was extremely slow.
+Text 3: Scientists launched a powerful telescope to study distant galaxies and black holes.
+
+1. Bag of Words (stopwords removed):
+            T1  T2  T3
+black        0   0   1
+brilliant    1   0   0
+camera       1   0   0
+delicious    0   1   0
+distant      0   0   1
+extremely    0   1   0
+fast         1   0   0
+galaxies     0   0   1
+holes        0   0   1
+launched     0   0   1
+new          1   0   0
+pasta        0   1   0
+powerful     0   0   1
+processor    1   0   0
+restaurant   0   1   0
+scientists   0   0   1
+served       0   1   0
+service      0   1   0
+slow         0   1   0
+smartphone   1   0   0
+study        0   0   1
+telescope    0   0   1
+
+2. TF-IDF matrix (rounded):
+               T1     T2     T3
+black       0.000  0.000  0.333
+brilliant   0.408  0.000  0.000
+camera      0.408  0.000  0.000
+delicious   0.000  0.378  0.000
+distant     0.000  0.000  0.333
+extremely   0.000  0.378  0.000
+fast        0.408  0.000  0.000
+galaxies    0.000  0.000  0.333
+holes       0.000  0.000  0.333
+launched    0.000  0.000  0.333
+new         0.408  0.000  0.000
+pasta       0.000  0.378  0.000
+powerful    0.000  0.000  0.333
+processor   0.408  0.000  0.000
+restaurant  0.000  0.378  0.000
+scientists  0.000  0.000  0.333
+served      0.000  0.378  0.000
+service     0.000  0.378  0.000
+slow        0.000  0.378  0.000
+smartphone  0.408  0.000  0.000
+study       0.000  0.000  0.333
+telescope   0.000  0.000  0.333
+
+3. Top 3 TF-IDF keywords per text:
+   Text 1: smartphone (0.408), brilliant (0.408), fast (0.408)
+   Text 2: service (0.378), slow (0.378), served (0.378)
+   Text 3: telescope (0.333), study (0.333), holes (0.333)
+   Interpretation: every word that appears in only ONE text gets a high IDF, so all the unique
+   content words score about equally; words shared by several texts would score lower. The keywords
+   (camera/processor/smartphone, pasta/service/slow, telescope/galaxies/distant) do describe each text's topic.
+
+==========================================================================================
+Q4. Jaccard and cosine similarity (AI vs Blockchain)
+==========================================================================================
+AI tokens        : ['artificial', 'intelligence', 'enables', 'machine', 'learn', 'data', 'make', 'decision', 'machine', 'learning', 'model', 'find', 'pattern', 'large', 'datasets', 'predict', 'outcome', 'deep', 'learning', 'us', 'neural', 'network', 'vision', 'speech', 'language', 'task', 'ai', 'system', 'improve', 'automatically', 'receive', 'data']
+Blockchain tokens: ['blockchain', 'distributed', 'ledger', 'record', 'transaction', 'across', 'many', 'computer', 'block', 'store', 'data', 'linked', 'previous', 'block', 'using', 'cryptographic', 'hash', 'record', 'altered', 'easily', 'blockchain', 'provides', 'trust', 'without', 'central', 'authority', 'widely', 'used', 'cryptocurrency', 'secure', 'data', 'sharing']
+
+a. Jaccard similarity = |A and B| / |A or B| = 1/56 = 0.0179   shared: ['data']
+b. Cosine similarity (TF-IDF)  = 0.0547
+   Reference: AI text vs another AI text -> cosine 0.3900, Jaccard 0.2188
+c. Analysis: Jaccard only asks whether words are shared (a set overlap), so it ignores how often a word
+   occurs and treats 'data' like any rare word. Cosine on TF-IDF weights words by frequency and rarity, so shared
+   but common words count less and distinctive terms count more. In my case both scores are low (different
+   technologies), but cosine gives the finer-grained and more reliable comparison; Jaccard is a quick, simple check.
+
+==========================================================================================
+Q5. Sentiment analysis of product reviews (TextBlob)
+==========================================================================================
+                                                      Review  Polarity  Subjectivity    Class
+The headphones sound amazing and the battery lasts all da...     0.458         0.467 Positive
+Terrible service. The delivery was late and the package a...    -0.650         0.800 Negative
+The laptop arrived on Tuesday. The box contains a charger...     0.000         0.000  Neutral
+Absolutely love this phone. The camera is excellent and t...     0.733         0.833 Positive
+Worst purchase ever. The product stopped working after tw...    -0.650         0.800 Negative
+Good value for money, comfortable to use and very easy to...     0.554         0.800 Positive
+The app has a dashboard, a settings page and a profile se...     0.000         0.000  Neutral
+Fantastic quality and fast shipping. I would happily buy ...     0.467         0.833 Positive
+
+Rule: polarity > 0.1 Positive, < -0.1 Negative, otherwise Neutral.
+Counts: Counter({'Positive': 4, 'Negative': 2, 'Neutral': 2})
+Saved q5_positive_wordcloud.png (word cloud of positive reviews)
+
+==========================================================================================
+Q6. Text generation with Keras (Tokenizer + LSTM)
+==========================================================================================
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796138607.353940    3000 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796138608.630503    3000 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+Vocabulary size: 50
+Training sequences: 61, max length: 15
+Final training accuracy: 1.000, loss: 0.358
+
+Generated lines:
+  seed 'learning': learning to code is a journey that rewards patience
+  seed 'practice': practice makes the logic clear and the syntax natural
+  seed 'every': every error teaches a new lesson and every small
