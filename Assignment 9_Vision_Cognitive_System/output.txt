@@ -1,0 +1,15 @@
+=== Part A: parsing sample OCR text (not a real photo) ===
+Medicine label summary:
+  - name: Paracetamol Tablets IP
+  - strength: 500 mg
+  - dose: Take 1 tablet every 6 hours if needed. Max 4 tablets in 24 hours.
+  - expiry: 08/2026
+  - storage: below 25 C in a dry place.
+  - warning: Do not exceed the stated dose.
+ALERT: this medicine appears to be expired - do not use it; ask a pharmacist.
+This is a reading aid only; follow your doctor's or pharmacist's instructions.
+
+=== Part B: response policy on sample classifier outputs ===
+sad (0.82): You seem a bit low. Would you like a short break, some calming music, or to talk to someone you trust?
+happy (0.9): You look cheerful! Want to keep the momentum going with your next task?
+fear (0.3): I'm not sure how you're feeling - could you tell me?
